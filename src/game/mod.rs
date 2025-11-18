@@ -6,12 +6,12 @@ use sdl2::EventPump;
 use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use sdl2::pixels::Color;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 pub struct Game {
     cvs: Canvas<Window>,
     ep: EventPump,
-    i: u8,
+    t: SystemTime,
     is_run: bool,
 }
 
@@ -31,7 +31,7 @@ impl Game {
         Game {
             cvs: cvs,
             ep: ep,
-            i: 0,
+            t: SystemTime::now(),
             is_run: true
         }
     }
@@ -62,11 +62,16 @@ impl Game {
     }
 
     fn update(&mut self) {
-        self.i = (self.i + 1) % 255;
+        while self.t.elapsed().unwrap() < Duration::new(0, 1_000_000_000u32 / 60) {}
+        let mut dt = self.t.elapsed().unwrap();
+        if dt > Duration::new(0, 1_000_000_000u32 / 20) {
+            dt = Duration::new(0, 1_000_000_000u32 / 20);
+        }
+        self.t = SystemTime::now();
     }
 
     fn output(&mut self) {
-        self.cvs.set_draw_color(Color::RGB(self.i, 64, 255 - self.i));
+        self.cvs.set_draw_color(Color::RGB(255, 255, 255));
         self.cvs.clear();
         self.cvs.present();
     }
