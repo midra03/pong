@@ -10,11 +10,14 @@ use sdl2::rect::Rect;
 use std::time::{Duration, SystemTime};
 use math::Vec2;
 
+const PAD_WIDTH: u32 = 15;
+const PAD_HEIGHT: u32 = 100;
 const BALL_SIZE: u32 = 15;
 
 pub struct Game {
     cvs: Canvas<Window>,
     ep: EventPump,
+    pad_pos: Vec2,
     ball_pos: Vec2,
     t: SystemTime,
     is_run: bool,
@@ -37,6 +40,7 @@ impl Game {
             cvs: cvs,
             ep: ep,
             t: SystemTime::now(),
+            pad_pos: Vec2 {x: 15.0, y: 250.0},
             ball_pos: Vec2 {x: 400.0 - BALL_SIZE as f32 / 2.0, y: 300.0 - BALL_SIZE as f32 / 2.0},
             is_run: true
         }
@@ -78,6 +82,10 @@ impl Game {
     fn output(&mut self) {
         self.cvs.set_draw_color(Color::RGB(0, 0, 255));
         self.cvs.clear();
+
+        // Draw pad
+        self.cvs.set_draw_color(Color::RGB(255, 255, 255));
+        self.cvs.fill_rect(Rect::new(self.pad_pos.x as i32, self.pad_pos.y as i32, PAD_WIDTH, PAD_HEIGHT)).unwrap();
 
         // Draw ball
         self.cvs.set_draw_color(Color::RGB(255, 255, 255));
