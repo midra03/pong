@@ -6,11 +6,16 @@ use sdl2::EventPump;
 use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use sdl2::pixels::Color;
+use sdl2::rect::Rect;
 use std::time::{Duration, SystemTime};
+use math::Vec2;
+
+const BALL_SIZE: u32 = 15;
 
 pub struct Game {
     cvs: Canvas<Window>,
     ep: EventPump,
+    ball_pos: Vec2,
     t: SystemTime,
     is_run: bool,
 }
@@ -32,6 +37,7 @@ impl Game {
             cvs: cvs,
             ep: ep,
             t: SystemTime::now(),
+            ball_pos: Vec2 {x: 400.0 - BALL_SIZE as f32 / 2.0, y: 300.0 - BALL_SIZE as f32 / 2.0},
             is_run: true
         }
     }
@@ -46,7 +52,6 @@ impl Game {
     }
 
     pub fn quit(&self) {
-
     }
 
     fn input(&mut self) {
@@ -71,8 +76,13 @@ impl Game {
     }
 
     fn output(&mut self) {
-        self.cvs.set_draw_color(Color::RGB(255, 255, 255));
+        self.cvs.set_draw_color(Color::RGB(0, 0, 255));
         self.cvs.clear();
+
+        // Draw ball
+        self.cvs.set_draw_color(Color::RGB(255, 255, 255));
+        self.cvs.fill_rect(Rect::new(self.ball_pos.x as i32, self.ball_pos.y as i32, BALL_SIZE, BALL_SIZE)).unwrap();
+
         self.cvs.present();
     }
 
