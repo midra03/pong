@@ -1,3 +1,5 @@
+mod math;
+
 use sdl2::video::Window;
 use sdl2::render::Canvas;
 use sdl2::EventPump;
